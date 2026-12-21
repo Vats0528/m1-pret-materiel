@@ -37,7 +37,7 @@ Une ligne par étape, remplie pendant le travail.
 |2| 3 |lecture documentation et ajout du bootstrap dans le code|aucun| |
 |1/6| 4 |capture d'ecran de chaque page| | |
 |1/3| 5 |construction du detail.html| | |
-| | 6 | | | |
+|1/2| 6 |activation du theme sombre| | |
 
 ### Questions posées par le TP
 
@@ -162,3 +162,6 @@ puis on recupere la page et le bouton, et quand on clique dessus on regarde si i
 - [x] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`
 - [x] Sources placées dans `seance-01/`, commits poussés
 - [x] Tag `seance-01` créé et poussé
+
+
+j'ai une tres mauvaise connexion du coup j'ai pas pu tout commiter petit a petit mais a la fin. D'ou l'absence de la partir 3
