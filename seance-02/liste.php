@@ -7,24 +7,45 @@ $pdo = connecter();
 $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
 
 $couleurs = ['Disponible' => 'bg-success', 'Prêté' => 'bg-warning'];
- function rechercheEquipement(array $equipements, string $query): array
-{
-    $query = mb_strtolower($query);
-    return array_filter($equipements, function ($eq) use ($query) {
-        return mb_stripos($eq['reference'], $query) !== false || mb_stripos($eq['designation'], $query) !== false;
-    });
- } 
-$q = $_GET['q'] ?? '';
+ $q = trim($_GET['q'] ?? '');
+$etat = $_GET['etat'] ?? '';
+$etats = ['Disponible', 'Prêté', 'En panne'];
 
-$stmt = $pdo->prepare('SELECT * FROM equipements WHERE designation LIKE ? ORDER BY reference');
-$stmt->execute(["%$q%"]);
+$conditions = [];
+$params = [];
+
+if ($q !== '') {
+    $conditions[] = 'designation LIKE ?';
+    $params[] = "%$q%";
+}
+if (in_array($etat, $etats, true)) {
+    $conditions[] = 'etat = ?';
+    $params[] = $etat;
+}
+
+$sql = 'SELECT * FROM equipements';
+if ($conditions) {
+    $sql .= ' WHERE ' . implode(' AND ', $conditions);
+}
+$sql .= ' ORDER BY reference';
+
+$stmt = $pdo->prepare($sql);
+$stmt->execute($params);
 $equipements = $stmt->fetchAll();
- ?>
+?>
 
   <main class="container mt-4">
     <h2>Équipements</h2>
     <form method="get" action="liste.php" class="d-flex gap-2 mb-3">
-  <input type="text" name="q" class="form-control" placeholder="Rechercher..." value="<?= e($q) ?>">
+  <input type="text" name="q" class="form-control" placeholder="Désignation..." value="<?= e($q) ?>">
+
+  <select name="etat" class="form-select w-auto">
+    <option value="">Tous les états</option>
+    <?php foreach ($etats as $val): ?>
+    <option value="<?= e($val) ?>" <?= $etat === $val ? 'selected' : '' ?>><?= e($val) ?></option>
+    <?php endforeach; ?>
+  </select>
+
   <button type="submit" class="btn btn-primary">Rechercher</button>
 </form>
 

@@ -1,6 +1,7 @@
 <?php
 require __DIR__ . '/inc/db.php';
-
+$titre = 'Nouveau pret';
+require __DIR__ . '/inc/header.php';
 $pdo = connecter();
 
 $valeurs = [
@@ -91,34 +92,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $equipements = $pdo->query("SELECT * FROM equipements WHERE etat = 'Disponible' ORDER BY reference")->fetchAll();
 ?>
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nouveau prêt | Prêt de matériel</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
 
-<nav class="navbar navbar-expand-lg bg-body-tertiary">
-  <div class="container-fluid">
-    <a class="navbar-brand" href="#">Prêt de matériel</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav">
-        <li class="nav-item"><a class="nav-link" href="index.php">Accueil</a></li>
-        <li class="nav-item"><a class="nav-link" href="liste.php">Équipements</a></li>
-        <li class="nav-item"><a class="nav-link active" href="formulaire.php">Nouveau prêt</a></li>
-      </ul>
-    </div>
-  </div>
-  <button type="button" class="btn btn-outline-secondary btn-sm me-2" id="theme-toggle">
-    Mode sombre
-  </button>
-</nav>
 
   <main class="container my-4">
     <h2>Nouveau prêt</h2>
@@ -177,24 +151,6 @@ $equipements = $pdo->query("SELECT * FROM equipements WHERE etat = 'Disponible' 
     </form>
   </main>
 
-  <footer class="container mt-5 border-top pt-3 text-center text-muted">
-    <small>© 2026 ITUniversity</small>
-  </footer>
-  <script>
-  const toggleBtn = document.getElementById('theme-toggle');
-  const html = document.documentElement;
-
-  if (html.getAttribute('data-bs-theme') === 'dark') {
-    toggleBtn.textContent = 'Mode clair';
-  }
-
-  toggleBtn.addEventListener('click', () => {
-    const current = html.getAttribute('data-bs-theme');
-    const next = current === 'dark' ? 'light' : 'dark';
-    html.setAttribute('data-bs-theme', next);
-    toggleBtn.textContent = next === 'dark' ? 'Mode clair' : 'Mode sombre';
-  });
-</script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <?php require __DIR__ . '/inc/footer.php'; ?>
 </body>
 </html>
