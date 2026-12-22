@@ -76,7 +76,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $valeurs['remarques'],
                 ]);
                 $pdo->commit();
-                header('Location: liste.php');
+                header('Location: detail.php?id='. urlencode($valeurs['equipement']));
                 exit;
             }
         } catch (PDOException $ex) {
